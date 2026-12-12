@@ -1,14 +1,14 @@
 {
-  "generated": "2026-11-09T23:31:05Z",
+  "generated": "2026-12-12T03:07:43Z",
   "site_url": "https://agaveahead.com",
   "pages": {
-    "/about/": "2b8272c455834d793651c373c2ec02687730cafd1aed5ec6ab689bf246dd854f",
-    "/how-it-works/": "1524c917aa341218c45abd1450902ce0cdae3904862b1ef207d9199562d2ecc2",
-    "/privacy/": "aeb4bd9cebc099fe4b343fa9f21c6ae365bbe707d69ab6753d3e5181c866f08d",
-    "/terms/": "929e6e40500553e215c762720cbea671c3a82beb9ba363b0edc1bde632427053",
-    "/disclosure/": "d0d52ade16340b04d7b8aa1ab8430e6be9bb35d1e11f14b3095e67ebc735fb1d",
-    "/subscribe/": "30483d6936fe4d1b03bbd790e577aa80ef697a27fe72ea4352857e63ba12613f",
-    "/signin/": "c62659e2149ce66edcd41024da75c61cc217a0ed8179a12d2e43d4c2217ab2ba",
+    "/about/": "0615b3eab44859f20dbb84b47f3542b93aa8af3f742efc708d00965de35b1c47",
+    "/how-it-works/": "5ffa42eb62dc44b10f380d68eb234b445108ba70c66c04552dd9c096e6fd91cb",
+    "/privacy/": "f4f55c3caf15e228c6b6050dbf22e819465e33342ac162147b656957cdc82d9f",
+    "/terms/": "3d7c355ea6fd877bcd1f8357146bc62c0e4bf8b926a6de189e9a422a200aaf29",
+    "/disclosure/": "df67567ebea2585debab60b8e29320420beab39291afd96267ee6f2c85739e90",
+    "/subscribe/": "0bcce647f3d8ba9debb230c689af1ff53f950386467030f463ac95f7285bcbd0",
+    "/signin/": "1e0f562dd3afaf083bed6f9d09c6a3a7de1eb53fe49b1aed31f9682e3e8b3cd3",
     "/sw.js": "59b202b2928910b39fe75c3af921261778be3cee0b53b6885df53711c7ca23c0"
   }
 }
