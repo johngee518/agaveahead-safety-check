@@ -101,7 +101,7 @@
 "bevnet.com",
 "federalregister.gov",
 "legacy71.com",
-"sec.gov"
+"sec.gov", "googlesyndication.com"
 ],
     "broken_mode": "warn",
     "unreachable_mode": "warn",
