@@ -167,7 +167,7 @@ def check_links(full=False):
             if u.scheme in ("http", "https") and not same_site(u.hostname) and not SKIP_LINK.search(u.geturl()): out.setdefault(u.geturl(), p)
     links = sorted(out)
     bad = [f"{u} (on {out[u]})" for u in links if not allowed(urllib.parse.urlparse(u).hostname, c["allowlist"])]
-    if bad: rec("FAIL", "Outbound links: allowlist", f"{len(bad)} link(s) to non-allowlisted domains: " + ", ".join(bad[:10]))
+    if bad: rec("FAIL", "Outbound links: allowlist", f"{len(bad)} link(s) to non-allowlisted domains: " + "; ".join(sorted({urllib.parse.urlparse(u.split(" (on ")[0]).hostname for u in bad})) + " | e.g. " + ", ".join(bad[:5]))
     else: rec("PASS", "Outbound links: allowlist", f"all {len(links)} outbound URLs on allowlisted domains")
     rnd = random.Random(dt.date.today().isoformat())
     sample = links if full else rnd.sample(links, min(len(links), c["sample_size"]))
