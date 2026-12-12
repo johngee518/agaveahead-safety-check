@@ -44,7 +44,9 @@ jobs:
         run: gitleaks git . --no-banner --redact --config .gitleaks.toml
       - name: Live site checks (also runs gitleaks on the downloaded published files)
         if: always()
+        env:
+          IN_MODE: ${{ inputs.mode }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then MODE="${{ inputs.mode }}";
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then MODE="$IN_MODE";
           elif [ "$(date -u +%H)" = "13" ]; then MODE=full; else MODE=quick; fi
           python3 check.py "$MODE"
