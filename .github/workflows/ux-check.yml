@@ -1,0 +1,53 @@
+# Daily UX crawl of the live agaveahead.com (Playwright + axe, read-only, no secrets).
+# Moved here from the private site repo on 2026-12-12 (John approved) so it runs on free public-repo minutes.
+# Read the report: gh run download <run id> -R johngee518/agaveahead-safety-check --name ux-report --dir /tmp/ux
+name: ux-check
+on:
+  schedule:
+    - cron: "7 10 * * *"   # 4:07 AM CT (CST)
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ux-check
+  cancel-in-progress: true
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: ux/package-lock.json
+      - name: Install crawler deps (pinned, no scripts)
+        working-directory: ux
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Crawl
+        working-directory: ux
+        env:
+          BASE_URL: https://agaveahead.com
+          FALLBACK_BASE_URL: https://agaveahead.pages.dev
+          CHROME_PATH: /usr/bin/google-chrome
+          CRAWL_BUDGET_MIN: "7"
+          CONCURRENCY: "4"
+          OUT_DIR: ${{ github.workspace }}/ux-out
+        run: node ux-check.mjs
+      - name: Job summary
+        if: always()
+        run: |
+          if [ -f ux-out/ux-report.md ]; then cat ux-out/ux-report.md >> "$GITHUB_STEP_SUMMARY"
+          else echo "ux-report.md was not written (the crawl crashed; see the Crawl step log)." >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        if: always()
+        with:
+          name: ux-report
+          path: |
+            ux-out/ux-report.json
+            ux-out/ux-report.md
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,17 @@
+{
+  "name": "agaveahead-ux-check",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Daily UX crawl of agaveahead.com (Playwright + axe-core + a small Lighthouse sample). Not part of the site build.",
+  "scripts": {
+    "check": "node ux-check.mjs"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "axe-core": "4.14.1",
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.7.0",
+    "playwright-core": "1.65.2"
+  }
+}

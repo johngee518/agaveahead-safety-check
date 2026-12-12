@@ -1,0 +1,24 @@
+{
+  "_readme": "Known noise. Every entry needs a reason. Matching is case-insensitive substring on the message/url/selector.",
+  "blockedHosts": [
+    "googlesyndication.com", "doubleclick.net", "googleadservices.com", "adtrafficquality.google",
+    "google-analytics.com", "googletagmanager.com", "static.cloudflareinsights.com", "cloudflareinsights.com",
+    "challenges.cloudflare.com", "kit.com", "convertkit.com", "f.convertkit.com"
+  ],
+  "_blockedHostsWhy": "Heavy third-party scripts (AdSense, analytics beacon, Kit form, Turnstile) are aborted during the crawl to keep it fast and to avoid polluting real analytics/ad numbers. The site's own pages are what we test.",
+  "ignoreConsole": [
+    "net::ERR_FAILED",
+    "net::ERR_BLOCKED_BY_CLIENT",
+    "Failed to load resource: net::ERR_",
+    "adsbygoogle",
+    "Failed to find a valid digest in the 'integrity' attribute"
+  ],
+  "_ignoreConsoleWhy": "Our own aborted third-party requests show up as generic network console errors. Real first-party errors (404s, JS exceptions, CSP violations on our own scripts) are not matched by these.",
+  "ignoreAxeRules": ["target-size"],
+  "_ignoreAxeRulesWhy": "target-size: our own tap-target check (every URL, same WCAG 2.5.8 rule incl. the spacing exception) already covers it, so axe would just double-count. Add a rule id here only with a written reason, and list it in UXCHECK.md.",
+  "ignoreUrlPatterns": [
+    "^/api/",
+    "^/cdn-cgi/"
+  ],
+  "_ignoreUrlPatternsWhy": "Pages Functions and Cloudflare internals are not pages."
+}
