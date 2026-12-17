@@ -167,6 +167,10 @@
       [
         "ray=[a-f0-9]{12,}",
         "ray=X"
+      ],
+      [
+        "(Data as of <time datetime=\")20\\d\\d-\\d\\d-\\d\\d(\">)[A-Z][a-z]+ \\d{1,2}, 20\\d\\d",
+        "\\1DATE\\2DATE"
       ]
     ]
   },
